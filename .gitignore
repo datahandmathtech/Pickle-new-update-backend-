@@ -3,14 +3,16 @@ node_modules
 /.pnp
 .pnp.js
 
-# Next.js build & cache (keep compiled dist/ output, ignore webpack cache)
+# Next.js build & cache (Hostinger builds into .next/; keep dist/ artifact without caches)
 .next/
 dist/cache/
 dist/trace
 dist/diagnostics/
+dist/server/route-cache/
 out/
 build/
 next-env.d.ts
+tsconfig.tsbuildinfo
 
 # Local environment & runtime lead store
 .env

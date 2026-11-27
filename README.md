@@ -9,7 +9,7 @@ Official B2B hospitality procurement web application for **Indra’s Delicacy** 
   - `POST /api/enquiries` — Zod-validated B2B hotel-supply enquiry capture with honeypot/timing anti-spam protection, per-IP rate limiting, atomic file persistence (`data/leads.json`), and optional SMTP notification hook (`nodemailer`).
   - `GET / PATCH /api/enquiries` — Lead pipeline retrieval & stage updates protected by `LEAD_ADMIN_SECRET`.
   - `/admin/leads` — Non-indexed internal pipeline viewer & CSV export (`noindex, nofollow`).
-- **Build Output (`dist/`):** Configured via `distDir: 'dist'` in `next.config.ts`. Compiled frontend assets and server API routes are output directly to `dist/`.
+- **Build Output (`.next/` + `dist/`):** Configured with standard `.next/` output for Hostinger/Vercel compatibility (`Output directory: .next`) along with a mirrored `dist/` build directory.
 
 ## Local Development & Production
 
