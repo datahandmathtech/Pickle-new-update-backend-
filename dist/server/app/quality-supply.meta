@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/quality-supply/layout,_N_T_/quality-supply/page,_N_T_/quality-supply"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/649e5e105e3a813e6b2ea2c044502c239d02a271130b4f565fd322ea41d126ec/$/quality-supply",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/quality-supply/page"
+    },
+    "isFallback": false
+  }
+}

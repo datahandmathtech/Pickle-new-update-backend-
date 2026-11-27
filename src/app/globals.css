@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+:root {
+  --chilli-red: #b52218;
+  --deep-retro-red: #9b0910;
+  --mustard-yellow: #f5b51b;
+  --achar-orange: #e36c27;
+  --warm-cream: #fff1d6;
+  --dark-spice: #351912;
+  --leaf-green: #2e6f40;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--warm-cream);
+    color: var(--dark-spice);
+    font-family: var(--font-manrope), system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-playfair), Georgia, serif;
+  }
+}
+
+.font-display {
+  font-family: var(--font-playfair), Georgia, serif;
+}
+
+.font-body {
+  font-family: var(--font-manrope), system-ui, -apple-system, sans-serif;
+}
+
+/* Retro Pop subtle diamond lattice background matching approved hero reference */
+.retro-lattice {
+  background-image:
+    linear-gradient(45deg, rgba(255, 241, 214, 0.08) 1px, transparent 1px),
+    linear-gradient(-45deg, rgba(255, 241, 214, 0.08) 1px, transparent 1px),
+    radial-gradient(rgba(245, 181, 27, 0.22) 1.4px, transparent 1.4px);
+  background-size: 36px 36px, 36px 36px, 36px 36px;
+  background-position: 0 0, 0 0, 18px 18px;
+}
+
+/* Hard retro offset drop shadow */
+.retro-shadow {
+  box-shadow: 5px 5px 0px var(--dark-spice);
+}
+
+.retro-shadow-sm {
+  box-shadow: 3px 3px 0px var(--dark-spice);
+}
+
+.retro-shadow-cream {
+  box-shadow: 5px 5px 0px var(--warm-cream);
+}
+
+/* Slow Retro Flavour Ticker */
+@keyframes retroTicker {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-retro-ticker {
+  display: flex;
+  width: max-content;
+  animation: retroTicker 34s linear infinite;
+}
+
+.animate-retro-ticker:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-retro-ticker {
+    animation: none;
+  }
+  .retro-sticker-hover {
+    transition: none !important;
+  }
+}
+
+/* Accessible focus outline */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--mustard-yellow);
+  outline-offset: 2px;
+}

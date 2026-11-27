@@ -1,0 +1,24 @@
+# Dependencies
+node_modules
+/.pnp
+.pnp.js
+
+# Next.js build & cache (keep compiled dist/ output, ignore webpack cache)
+.next/
+dist/cache/
+dist/trace
+dist/diagnostics/
+out/
+build/
+next-env.d.ts
+
+# Local environment & runtime lead store
+.env
+.env.local
+.env.*.local
+data/leads.json
+data/*.json
+
+# Logs
+npm-debug.log*
+*.log

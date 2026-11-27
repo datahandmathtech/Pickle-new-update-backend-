@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/hospitality/layout,_N_T_/hospitality/page,_N_T_/hospitality"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/dc36a08f7cb2d1ad07d5342f441108a5cc07d085c41f46ac2b6c682048b3a89d/$/hospitality",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/hospitality/page"
+    },
+    "isFallback": false
+  }
+}

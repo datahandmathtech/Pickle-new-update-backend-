@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/products/layout,_N_T_/products/[category]/layout,_N_T_/products/[category]/page,_N_T_/products/other-specialities"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/986988a907de4f4f8091989b1c00e50f6cc4e447125ee9894c61132b2401c2c3/$/products/other-specialities",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/products/[category]/page"
+    },
+    "isFallback": false
+  }
+}

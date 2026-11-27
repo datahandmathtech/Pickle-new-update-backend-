@@ -1,0 +1,16 @@
+{
+  "/api/enquiries/route": "/api/enquiries",
+  "/_not-found/page": "/_not-found",
+  "/robots.txt/route": "/robots.txt",
+  "/sitemap.xml/route": "/sitemap.xml",
+  "/terms/page": "/terms",
+  "/hospitality/page": "/hospitality",
+  "/our-heritage/page": "/our-heritage",
+  "/quality-supply/page": "/quality-supply",
+  "/products/page": "/products",
+  "/contact/page": "/contact",
+  "/page": "/",
+  "/privacy/page": "/privacy",
+  "/products/[category]/page": "/products/[category]",
+  "/admin/leads/page": "/admin/leads"
+}

@@ -1,0 +1,16 @@
+{
+  "/api/enquiries/route": "app/api/enquiries/route.js",
+  "/_not-found/page": "app/_not-found/page.js",
+  "/robots.txt/route": "app/robots.txt/route.js",
+  "/sitemap.xml/route": "app/sitemap.xml/route.js",
+  "/terms/page": "app/terms/page.js",
+  "/hospitality/page": "app/hospitality/page.js",
+  "/our-heritage/page": "app/our-heritage/page.js",
+  "/quality-supply/page": "app/quality-supply/page.js",
+  "/products/page": "app/products/page.js",
+  "/contact/page": "app/contact/page.js",
+  "/page": "app/page.js",
+  "/privacy/page": "app/privacy/page.js",
+  "/products/[category]/page": "app/products/[category]/page.js",
+  "/admin/leads/page": "app/admin/leads/page.js"
+}
