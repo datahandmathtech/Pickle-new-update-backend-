@@ -95,17 +95,20 @@ export default function HomePage() {
                   <Link
                     key={cat.key}
                     href={targetHref}
-                    className="retro-reveal retro-shadow-sm group flex items-center gap-4 border-2 border-[#351912] bg-white p-3 transition-transform hover:-translate-y-0.5 hover:bg-[#F5B51B]/20"
+                    data-scroll-3d
+                    className="retro-shadow-sm group flex items-center gap-4 border-2 border-[#351912] bg-white p-3 transition-transform hover:-translate-y-0.5 hover:bg-[#F5B51B]/20"
                   >
                     <div className="aspect-[4/3] w-28 shrink-0 overflow-hidden border border-[#351912] bg-[#FFF1D6]">
-                      <Image
-                        src={cat.heroImage}
-                        alt={cat.title}
-                        width={240}
-                        height={180}
-                        loading="eager"
-                        className="block h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
-                      />
+                      <div data-parallax-img className="h-full w-full scale-[1.12]">
+                        <Image
+                          src={cat.heroImage}
+                          alt={cat.title}
+                          width={240}
+                          height={180}
+                          loading="eager"
+                          className="block h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                        />
+                      </div>
                     </div>
                     <div className="min-w-0 flex-1">
                       <h4 className="font-display text-lg leading-tight font-bold text-[#351912] group-hover:text-[#B52218]">

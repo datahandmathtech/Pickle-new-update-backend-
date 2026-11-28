@@ -39,7 +39,10 @@ export function Hero() {
   const h = SITE_COPY.hero;
 
   return (
-    <section className="relative overflow-hidden bg-[#B52218] text-[#FFF1D6]">
+    <section
+      data-hero-section
+      className="relative overflow-hidden bg-[#B52218] text-[#FFF1D6]"
+    >
       {/* Right-half diamond lattice texture matching approved Retro Pop layout */}
       <div
         aria-hidden="true"
@@ -117,11 +120,12 @@ export function Hero() {
         {/* Right Column: Interactive 3D Perspective Arched Barni Rig */}
         <div className="retro-arch-frame relative mx-auto flex w-full max-w-[400px] flex-col items-center lg:col-span-6 lg:max-w-[440px]">
           <Hero3DArchRig>
-            <div className="relative w-full pt-8 pb-6">
+            <div data-hero-arch-photo className="relative w-full pt-8 pb-6" style={{ perspective: "1200px" }}>
               {/* Tilted Top-Left Sticker floating forward */}
               <div
-                data-scroll-float="-14"
-                className="retro-shadow-sm absolute top-4 left-1 z-20 -rotate-6 border-2 border-[#351912] bg-[#F5B51B] px-3.5 py-1.5 text-center text-[11px] leading-tight font-extrabold tracking-wider text-[#351912] uppercase sm:left-4"
+                data-scroll-float="-28"
+                data-scroll-rotate="4"
+                className="retro-shadow-sm pointer-events-none absolute top-4 left-1 z-20 -rotate-6 border-2 border-[#351912] bg-[#F5B51B] px-3.5 py-1.5 text-center text-[11px] leading-tight font-extrabold tracking-wider text-[#351912] uppercase sm:left-4"
               >
                 OLD-SCHOOL
                 <span className="block">FLAVOUR</span>
@@ -129,8 +133,8 @@ export function Hero() {
 
               {/* Tilted Top-Right Callout + Starburst */}
               <div
-                data-scroll-float="-10"
-                className="absolute top-2 right-2 z-20 flex flex-col items-end text-right sm:right-4"
+                data-scroll-float="-20"
+                className="pointer-events-none absolute top-2 right-2 z-20 flex flex-col items-end text-right sm:right-4"
               >
                 <Starburst rays={10} className="mb-1 h-9 w-9 text-[#F5B51B]" />
                 <p className="font-display -rotate-3 text-sm leading-tight font-semibold italic text-[#FFF1D6] sm:text-base">
@@ -148,21 +152,24 @@ export function Hero() {
                 {/* Orange Retro Backing Frame */}
                 <div className="group relative rounded-t-[230px] bg-[#E36C27] p-4 pb-6 shadow-xl sm:p-6 sm:pb-8">
                   <div className="aspect-[3/4] w-full overflow-hidden rounded-t-[200px] border-2 border-[#FFF1D6] bg-[#FFF1D6]">
-                    <Image
-                      src="/images/hero-barni-pickle.webp"
-                      alt="Traditional glazed ceramic barni filled with spicy Rajasthani mango pickle"
-                      width={900}
-                      height={1200}
-                      priority
-                      className="block h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                    />
+                    <div data-parallax-img className="h-full w-full scale-[1.12]">
+                      <Image
+                        src="/images/hero-barni-pickle.webp"
+                        alt="Traditional glazed ceramic barni filled with spicy Rajasthani mango pickle"
+                        width={900}
+                        height={1200}
+                        priority
+                        className="block h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                      />
+                    </div>
                   </div>
                 </div>
 
                 {/* Circular 1994 Seal floating forward */}
                 <div
-                  data-scroll-float="12"
-                  className="retro-shadow-sm absolute -bottom-4 -left-2 z-20 flex h-22 w-22 -rotate-6 flex-col items-center justify-center rounded-full border-2 border-[#351912] bg-[#F5B51B] p-1 text-center text-[#351912] sm:-bottom-5 sm:-left-4 sm:h-28 sm:w-28"
+                  data-scroll-float="24"
+                  data-scroll-rotate="12"
+                  className="retro-shadow-sm pointer-events-none absolute -bottom-4 -left-2 z-20 flex h-22 w-22 -rotate-6 flex-col items-center justify-center rounded-full border-2 border-[#351912] bg-[#F5B51B] p-1 text-center text-[#351912] sm:-bottom-5 sm:-left-4 sm:h-28 sm:w-28"
                 >
                   <div className="flex h-full w-full flex-col items-center justify-center rounded-full border border-dashed border-[#351912]/70">
                     <span className="font-display text-lg leading-none font-extrabold sm:text-2xl">
@@ -176,8 +183,9 @@ export function Hero() {
 
                 {/* Tilted Spice Cutout Polaroid Card floating forward */}
                 <div
-                  data-scroll-float="16"
-                  className="retro-shadow-sm absolute -right-2 -bottom-5 z-20 w-24 rotate-6 overflow-hidden border-[3px] border-[#FFF1D6] bg-[#FFF1D6] shadow-xl sm:-right-5 sm:-bottom-6 sm:w-36"
+                  data-scroll-float="26"
+                  data-scroll-rotate="-3"
+                  className="retro-shadow-sm pointer-events-none absolute -right-2 -bottom-5 z-20 w-24 rotate-6 overflow-hidden border-[3px] border-[#FFF1D6] bg-[#FFF1D6] shadow-xl sm:-right-5 sm:-bottom-6 sm:w-36"
                 >
                   <div className="aspect-[4/3] w-full overflow-hidden bg-[#FFF1D6]">
                     <Image

@@ -8,8 +8,8 @@ import { Barni3DShowcase } from "@/components/Barni3DShowcase";
 export function RetroManifestoBand() {
   const m = SITE_COPY.manifesto;
   return (
-    <section className="retro-lattice border-y-2 border-[#351912] bg-[#9B0910] px-4 py-16 text-center text-[#FFF1D6] sm:px-6 sm:py-24">
-      <div className="retro-reveal mx-auto max-w-4xl">
+    <section className="retro-lattice overflow-hidden border-y-2 border-[#351912] bg-[#9B0910] px-4 py-16 text-center text-[#FFF1D6] sm:px-6 sm:py-24">
+      <div data-scroll-band className="mx-auto max-w-4xl will-change-transform">
         <span className="retro-shadow-sm retro-sticker-hover inline-block rotate-[-2deg] border-2 border-[#351912] bg-[#F5B51B] px-4 py-1.5 text-xs font-extrabold tracking-[0.2em] text-[#351912] uppercase transition-transform hover:rotate-0">
           {m.signature}
         </span>
@@ -126,17 +126,19 @@ export function QualityApproachSection() {
           </div>
         </div>
 
-        <div className="retro-reveal lg:col-span-6">
+        <div data-scroll-3d className="lg:col-span-6">
           <div className="retro-shadow relative overflow-hidden border-2 border-[#351912] bg-white p-3 transition-transform duration-300 hover:-translate-y-1">
             <div className="aspect-[4/3] w-full overflow-hidden border border-[#351912] bg-[#FFF1D6]">
-              <Image
-                src={q.image}
-                alt={q.imageAlt}
-                width={960}
-                height={720}
-                loading="eager"
-                className="block h-full w-full object-cover object-center transition-transform duration-500 hover:scale-105"
-              />
+              <div data-parallax-img className="h-full w-full scale-[1.12]">
+                <Image
+                  src={q.image}
+                  alt={q.imageAlt}
+                  width={960}
+                  height={720}
+                  loading="eager"
+                  className="block h-full w-full object-cover object-center transition-transform duration-500 hover:scale-105"
+                />
+              </div>
             </div>
           </div>
         </div>

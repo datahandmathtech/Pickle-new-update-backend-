@@ -26,7 +26,7 @@ export function CollectionCard({
   image,
   imageAlt,
 }: CollectionCardProps) {
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0, gx: 50, gy: 50, active: false });
 
   const handleMove = (e: React.MouseEvent<HTMLElement>) => {
     if (
@@ -37,32 +37,53 @@ export function CollectionCard({
       return;
     }
     const rect = e.currentTarget.getBoundingClientRect();
-    const nx = (e.clientX - rect.left) / rect.width - 0.5;
-    const ny = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({ rx: -ny * 8, ry: nx * 8 });
+    const nx = (e.clientX - rect.left) / rect.width;
+    const ny = (e.clientY - rect.top) / rect.height;
+    setTilt({
+      rx: (0.5 - ny) * 10,
+      ry: (nx - 0.5) * 10,
+      gx: Math.round(nx * 100),
+      gy: Math.round(ny * 100),
+      active: true,
+    });
   };
 
   return (
-    <div style={{ perspective: "1200px" }} className="retro-reveal h-full">
+    <div style={{ perspective: "1200px" }} data-scroll-3d className="h-full">
       <article
         onMouseMove={handleMove}
-        onMouseLeave={() => setTilt({ rx: 0, ry: 0 })}
+        onMouseLeave={() => setTilt({ rx: 0, ry: 0, gx: 50, gy: 50, active: false })}
         style={{
-          transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
+          transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) translateY(${
+            tilt.active ? -4 : 0
+          }px)`,
           transition: "transform 220ms cubic-bezier(0.22, 1, 0.36, 1)",
         }}
         className="retro-shadow group flex h-full flex-col justify-between border-2 border-[#351912] bg-white will-change-transform"
       >
         <div>
           <div className="relative aspect-[4/3] w-full overflow-hidden border-b-2 border-[#351912] bg-[#FFF1D6]">
-            <Image
-              src={image}
-              alt={imageAlt}
-              width={800}
-              height={600}
-              priority
-              className="retro-parallax-img block h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+            <div data-parallax-img className="h-full w-full scale-[1.12]">
+              <Image
+                src={image}
+                alt={imageAlt}
+                width={800}
+                height={600}
+                priority
+                className="block h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+
+            {/* Dynamic 3D Specular Highlight on Hover */}
+            <div
+              aria-hidden="true"
+              style={{
+                opacity: tilt.active ? 1 : 0,
+                background: `radial-gradient(circle at ${tilt.gx}% ${tilt.gy}%, rgba(255,241,214,0.28), transparent 60%)`,
+              }}
+              className="pointer-events-none absolute inset-0 transition-opacity duration-300"
             />
+
             <span className="retro-shadow-sm absolute top-3 left-3 border-2 border-[#351912] bg-[#FFF1D6] px-2.5 py-1 text-xs font-extrabold tracking-widest text-[#351912]">
               {number}
             </span>

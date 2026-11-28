@@ -67,17 +67,20 @@ export function HospitalityBenefitsSection() {
             return (
               <div
                 key={pillar.number}
-                className="retro-reveal retro-shadow group flex flex-col overflow-hidden border-2 border-[#351912] bg-[#FFF1D6] text-[#351912]"
+                data-scroll-3d
+                className="retro-shadow group flex flex-col overflow-hidden border-2 border-[#351912] bg-[#FFF1D6] text-[#351912]"
               >
                 <div className="aspect-[16/10] w-full overflow-hidden border-b-2 border-[#351912] bg-[#351912]">
-                  <Image
-                    src={media.src}
-                    alt={media.alt}
-                    width={800}
-                    height={500}
-                    loading="eager"
-                    className="block h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
-                  />
+                  <div data-parallax-img className="h-full w-full scale-[1.12]">
+                    <Image
+                      src={media.src}
+                      alt={media.alt}
+                      width={800}
+                      height={500}
+                      loading="eager"
+                      className="block h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
                 </div>
                 <div className="p-6">
                   <span className="inline-block border-2 border-[#351912] bg-[#F5B51B] px-2.5 py-0.5 text-xs font-extrabold tracking-widest">
@@ -118,17 +121,20 @@ export function SourcingProcessSection() {
             return (
               <div
                 key={item.step}
-                className="retro-reveal retro-shadow group flex flex-col overflow-hidden border-2 border-[#351912] bg-white"
+                data-scroll-3d
+                className="retro-shadow group flex flex-col overflow-hidden border-2 border-[#351912] bg-white"
               >
                 <div className="aspect-[16/10] w-full overflow-hidden border-b-2 border-[#351912] bg-[#FFF1D6]">
-                  <Image
-                    src={media.src}
-                    alt={media.alt}
-                    width={800}
-                    height={500}
-                    loading="eager"
-                    className="block h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
-                  />
+                  <div data-parallax-img className="h-full w-full scale-[1.12]">
+                    <Image
+                      src={media.src}
+                      alt={media.alt}
+                      width={800}
+                      height={500}
+                      loading="eager"
+                      className="block h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
                 </div>
                 <div className="p-6">
                   <span className="inline-block border border-[#351912] bg-[#B52218] px-3 py-1 text-xs font-extrabold tracking-widest text-[#FFF1D6] uppercase">
