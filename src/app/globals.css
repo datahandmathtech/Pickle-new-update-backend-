@@ -11,15 +11,20 @@
 }
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
-  }
-
   body {
     background-color: var(--warm-cream);
     color: var(--dark-spice);
     font-family: var(--font-manrope), system-ui, -apple-system, sans-serif;
     overflow-x: hidden;
+  }
+
+  a,
+  button,
+  label,
+  select,
+  input,
+  textarea {
+    touch-action: manipulation;
   }
 
   h1,

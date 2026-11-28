@@ -218,16 +218,31 @@ export function Hero3DArchRig({ children }: { children: React.ReactNode }) {
   const [scrollShift, setScrollShift] = useState(0);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const isDesktop = () =>
+      window.innerWidth >= 1024 &&
+      window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (!isDesktop()) return;
     const onScroll = () => {
-      setScrollShift(Math.min(window.scrollY * 0.05, 26));
+      if (!isDesktop()) {
+        setScrollShift(0);
+        return;
+      }
+      setScrollShift(Math.min(window.scrollY * 0.05, 24));
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (
+      window.innerWidth < 1024 ||
+      !window.matchMedia("(hover: hover) and (pointer: fine)").matches ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
     const rect = e.currentTarget.getBoundingClientRect();
     const nx = (e.clientX - rect.left) / rect.width - 0.5;
     const ny = (e.clientY - rect.top) / rect.height - 0.5;

@@ -29,11 +29,17 @@ export function CollectionCard({
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
 
   const handleMove = (e: React.MouseEvent<HTMLElement>) => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (
+      window.innerWidth < 1024 ||
+      !window.matchMedia("(hover: hover) and (pointer: fine)").matches ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
     const rect = e.currentTarget.getBoundingClientRect();
     const nx = (e.clientX - rect.left) / rect.width - 0.5;
     const ny = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({ rx: -ny * 9, ry: nx * 9 });
+    setTilt({ rx: -ny * 8, ry: nx * 8 });
   };
 
   return (
@@ -62,7 +68,7 @@ export function CollectionCard({
             </span>
           </div>
 
-          <div className="p-6" style={{ transform: "translateZ(22px)" }}>
+          <div className="p-6">
             <span className="retro-shadow-sm retro-sticker-hover inline-block -rotate-1 border-2 border-[#351912] bg-[#F5B51B] px-3 py-1 text-[10px] font-extrabold tracking-wider text-[#351912] uppercase transition-transform group-hover:rotate-0">
               {sticker}
             </span>

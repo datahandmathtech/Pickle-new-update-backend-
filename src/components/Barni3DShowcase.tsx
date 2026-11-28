@@ -66,7 +66,13 @@ export function Barni3DShowcase() {
   const current = HERITAGE_SLIDES[activeIndex];
 
   const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (
+      window.innerWidth < 1024 ||
+      !window.matchMedia("(hover: hover) and (pointer: fine)").matches ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
     const rect = e.currentTarget.getBoundingClientRect();
     const nx = (e.clientX - rect.left) / rect.width;
     const ny = (e.clientY - rect.top) / rect.height;
@@ -109,16 +115,14 @@ export function Barni3DShowcase() {
       <div
         onMouseMove={handleMove}
         onMouseLeave={resetTilt}
-        onPointerDown={onPointerDown}
-        onPointerUp={onPointerUp}
         style={{
           transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
           transition: "transform 240ms cubic-bezier(0.22, 1, 0.36, 1)",
         }}
-        className="retro-shadow overflow-hidden border-2 border-[#351912] bg-[#B52218] will-change-transform select-none"
+        className="retro-shadow overflow-hidden border-2 border-[#351912] bg-[#B52218] will-change-transform"
       >
         {/* Top Interactive Chrome Header */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#351912] bg-[#9B0910] px-4 py-2.5 text-[11px] font-extrabold tracking-widest text-[#FFF1D6] uppercase">
+        <div className="relative z-30 flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#351912] bg-[#9B0910] px-4 py-2.5 text-[11px] font-extrabold tracking-widest text-[#FFF1D6] uppercase">
           <span className="inline-flex items-center gap-1.5 text-[#F5B51B]">
             <Sparkles className="h-3.5 w-3.5" />
             <span>Heritage Barni Studio · {activeIndex + 1}/{HERITAGE_SLIDES.length}</span>
@@ -129,7 +133,7 @@ export function Barni3DShowcase() {
               type="button"
               onClick={goPrev}
               aria-label="Previous showcase photo"
-              className="inline-flex h-7 w-7 cursor-pointer items-center justify-center border border-[#FFF1D6]/40 bg-[#B52218] text-[#FFF1D6] hover:border-[#F5B51B] hover:text-[#F5B51B]"
+              className="inline-flex min-h-9 min-w-9 cursor-pointer items-center justify-center border border-[#FFF1D6]/40 bg-[#B52218] text-[#FFF1D6] hover:border-[#F5B51B] hover:text-[#F5B51B]"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
@@ -137,14 +141,14 @@ export function Barni3DShowcase() {
               type="button"
               onClick={goNext}
               aria-label="Next showcase photo"
-              className="inline-flex h-7 w-7 cursor-pointer items-center justify-center border border-[#FFF1D6]/40 bg-[#B52218] text-[#FFF1D6] hover:border-[#F5B51B] hover:text-[#F5B51B]"
+              className="inline-flex min-h-9 min-w-9 cursor-pointer items-center justify-center border border-[#FFF1D6]/40 bg-[#B52218] text-[#FFF1D6] hover:border-[#F5B51B] hover:text-[#F5B51B]"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
             <button
               type="button"
               onClick={() => setAutoPlay((p) => !p)}
-              className="inline-flex h-7 cursor-pointer items-center gap-1 border border-[#FFF1D6]/40 bg-[#B52218] px-2.5 text-[10px] font-bold text-[#FFF1D6] hover:border-[#F5B51B] hover:text-[#F5B51B]"
+              className="inline-flex min-h-9 cursor-pointer items-center gap-1 border border-[#FFF1D6]/40 bg-[#B52218] px-3 text-[10px] font-bold text-[#FFF1D6] hover:border-[#F5B51B] hover:text-[#F5B51B]"
             >
               {autoPlay ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
               <span>{autoPlay ? "Auto" : "Paused"}</span>
@@ -152,8 +156,12 @@ export function Barni3DShowcase() {
           </div>
         </div>
 
-        {/* Main 4:3 High-Resolution Photo Stage with Dynamic Specular Sheen */}
-        <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#351912]">
+        {/* Main 4:3 High-Resolution Photo Stage (Swipe gestures scoped strictly here) */}
+        <div
+          onPointerDown={onPointerDown}
+          onPointerUp={onPointerUp}
+          className="relative aspect-[4/3] w-full touch-pan-y overflow-hidden bg-[#351912] select-none"
+        >
           {HERITAGE_SLIDES.map((slide, idx) => (
             <div
               key={slide.id}

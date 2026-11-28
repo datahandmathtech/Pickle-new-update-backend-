@@ -3,6 +3,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { Search, ArrowUpRight } from "lucide-react";
 import { CATEGORIES, type CategoryKey, type ProductSku } from "@/content/products";
 import { trackEvent } from "@/lib/analytics";
@@ -18,6 +19,7 @@ export function ProductCatalogBrowser({
   categoryTitle,
   showCategoryFilter = false,
 }: ProductCatalogBrowserProps) {
+  const pathname = usePathname();
   const [query, setQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [statusFilter, setStatusFilter] = useState<"all" | "published" | "seasonal">("all");
@@ -31,11 +33,18 @@ export function ProductCatalogBrowser({
 
   useEffect(() => {
     if (!showCategoryFilter) return;
-    const param = new URLSearchParams(window.location.search).get("category");
-    if (param && CATEGORIES.some((c) => c.key === param)) {
-      setSelectedCategory(param);
-    }
-  }, [showCategoryFilter]);
+    const syncFromUrl = () => {
+      const param = new URLSearchParams(window.location.search).get("category");
+      if (param && CATEGORIES.some((c) => c.key === param)) {
+        setSelectedCategory(param);
+      } else {
+        setSelectedCategory("all");
+      }
+    };
+    syncFromUrl();
+    window.addEventListener("popstate", syncFromUrl);
+    return () => window.removeEventListener("popstate", syncFromUrl);
+  }, [showCategoryFilter, pathname]);
 
   const categoryMeta = useMemo(() => {
     const map = new Map<CategoryKey, { title: string; image: string }>();

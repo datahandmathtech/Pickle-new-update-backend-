@@ -14,6 +14,9 @@ export function ScrollProgressMotion() {
 
   useEffect(() => {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isDesktopFinePointer =
+      window.innerWidth >= 1024 &&
+      window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
     const updateProgress = () => {
       if (!barRef.current) return;
@@ -25,13 +28,18 @@ export function ScrollProgressMotion() {
     window.addEventListener("scroll", updateProgress, { passive: true });
     updateProgress();
 
-    if (reducedMotion) {
+    if (reducedMotion || !isDesktopFinePointer) {
+      // Keep touchscreens, tablets & reduced-motion devices on native browser scroll with zero tap lag
       return () => window.removeEventListener("scroll", updateProgress);
     }
 
     const lenis = new Lenis({
-      duration: 1.05,
+      duration: 1.0,
       smoothWheel: true,
+      prevent: (node) =>
+        Boolean(
+          node.closest("#mobile-navigation-panel, [data-lenis-prevent], select, textarea")
+        ),
     });
 
     lenis.on("scroll", () => {
@@ -46,13 +54,12 @@ export function ScrollProgressMotion() {
     gsap.ticker.lagSmoothing(0);
 
     const ctx = gsap.context(() => {
-      // Hero crisp above-the-fold choreography on mount/navigation
       const heroItems = gsap.utils.toArray<HTMLElement>(".retro-hero-copy > *");
       if (heroItems.length > 0) {
         gsap.from(heroItems, {
-          y: 20,
-          duration: 0.62,
-          stagger: 0.08,
+          y: 18,
+          duration: 0.55,
+          stagger: 0.06,
           ease: "power3.out",
           clearProps: "transform",
         });
@@ -61,20 +68,18 @@ export function ScrollProgressMotion() {
       const heroArch = document.querySelector(".retro-arch-frame");
       if (heroArch) {
         gsap.from(heroArch, {
-          y: 26,
-          scale: 0.97,
-          duration: 0.78,
+          y: 22,
+          scale: 0.98,
+          duration: 0.7,
           ease: "power3.out",
           clearProps: "transform",
         });
       }
 
-      // Smooth upward lift on scrolled cards & sections (zero opacity/blur trap)
       gsap.utils.toArray<HTMLElement>(".retro-reveal").forEach((el) => {
         gsap.from(el, {
-          y: 28,
-          scale: 0.985,
-          duration: 0.7,
+          y: 22,
+          duration: 0.6,
           ease: "power3.out",
           clearProps: "transform",
           scrollTrigger: {
@@ -85,7 +90,6 @@ export function ScrollProgressMotion() {
         });
       });
 
-      // Scroll-scrubbed watermark horizontal slide
       const watermark = document.querySelector(".retro-watermark");
       if (watermark) {
         gsap.to(watermark, {
@@ -100,7 +104,6 @@ export function ScrollProgressMotion() {
         });
       }
 
-      // Scroll-scrubbed floating badges/stickers
       gsap.utils.toArray<HTMLElement>("[data-scroll-float]").forEach((el) => {
         const shift = Number(el.dataset.scrollFloat) || -12;
         gsap.to(el, {
@@ -133,7 +136,7 @@ export function ScrollProgressMotion() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed top-0 right-0 left-0 z-50 h-1 bg-transparent"
+      className="pointer-events-none fixed top-0 right-0 left-0 z-[60] h-1 bg-transparent"
     >
       <div
         ref={barRef}

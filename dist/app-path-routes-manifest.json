@@ -1,16 +1,16 @@
 {
-  "/api/enquiries/route": "/api/enquiries",
-  "/robots.txt/route": "/robots.txt",
   "/_not-found/page": "/_not-found",
+  "/api/enquiries/route": "/api/enquiries",
   "/sitemap.xml/route": "/sitemap.xml",
+  "/robots.txt/route": "/robots.txt",
   "/hospitality/page": "/hospitality",
   "/contact/page": "/contact",
   "/products/page": "/products",
+  "/privacy/page": "/privacy",
+  "/products/[category]/page": "/products/[category]",
   "/terms/page": "/terms",
-  "/page": "/",
   "/our-heritage/page": "/our-heritage",
   "/quality-supply/page": "/quality-supply",
-  "/products/[category]/page": "/products/[category]",
-  "/privacy/page": "/privacy",
+  "/page": "/",
   "/admin/leads/page": "/admin/leads"
 }
