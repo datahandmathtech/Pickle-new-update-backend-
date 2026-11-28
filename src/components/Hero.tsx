@@ -57,7 +57,7 @@ export function Hero() {
         {h.watermarkWord}
       </div>
 
-      <div className="relative z-10 mx-auto grid max-w-[1260px] grid-cols-1 items-center gap-12 px-4 pt-12 pb-16 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:pt-16 lg:pb-20">
+      <div className="relative z-10 mx-auto grid max-w-[1260px] grid-cols-1 items-center gap-10 px-4 pt-8 pb-12 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:pt-10 lg:pb-14">
         {/* Left Copy Column */}
         <div className="retro-hero-copy lg:col-span-6">
           <div className="flex items-center gap-3 text-[11px] font-extrabold tracking-[0.2em] text-[#FFF1D6]/90 uppercase">
@@ -115,7 +115,7 @@ export function Hero() {
         </div>
 
         {/* Right Column: Interactive 3D Perspective Arched Barni Rig */}
-        <div className="retro-arch-frame relative mx-auto flex w-full max-w-[460px] flex-col items-center lg:col-span-6 lg:max-w-[500px]">
+        <div className="retro-arch-frame relative mx-auto flex w-full max-w-[400px] flex-col items-center lg:col-span-6 lg:max-w-[440px]">
           <Hero3DArchRig>
             <div className="relative w-full pt-8 pb-6">
               {/* Tilted Top-Left Sticker floating forward */}

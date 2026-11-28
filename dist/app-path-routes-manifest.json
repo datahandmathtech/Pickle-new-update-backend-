@@ -1,16 +1,20 @@
 {
-  "/_not-found/page": "/_not-found",
   "/api/enquiries/route": "/api/enquiries",
+  "/_not-found/page": "/_not-found",
+  "/icon.png/route": "/icon.png",
+  "/apple-icon.png/route": "/apple-icon.png",
+  "/icon.svg/route": "/icon.svg",
+  "/favicon.ico/route": "/favicon.ico",
   "/sitemap.xml/route": "/sitemap.xml",
   "/robots.txt/route": "/robots.txt",
   "/hospitality/page": "/hospitality",
   "/contact/page": "/contact",
-  "/products/page": "/products",
   "/privacy/page": "/privacy",
-  "/products/[category]/page": "/products/[category]",
+  "/products/page": "/products",
   "/terms/page": "/terms",
   "/our-heritage/page": "/our-heritage",
   "/quality-supply/page": "/quality-supply",
+  "/products/[category]/page": "/products/[category]",
   "/page": "/",
   "/admin/leads/page": "/admin/leads"
 }
